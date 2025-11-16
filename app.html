@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NutriFit Pals</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style id="app-style">
+    :root {
+      --primary: #4FD1C5;
+      --secondary: #F6AD55;
+      --tertiary: #9F7AEA;
+      --success: #68D391;
+      --danger: #FC8181;
+      --warning: #F6E05E;
+      --info: #63B3ED;
+      --background: #F0FFF4;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--background);
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%234fd1c5' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    .card {
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(79, 209, 197, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(79, 209, 197, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(246, 173, 85, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(246, 173, 85, 0.3);
+    }
+
+    .avatar-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 50;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      cursor: pointer;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+      transition: transform 0.3s ease;
+    }
+
+    .avatar:hover {
+      transform: scale(1.05);
+    }
+
+    .chat-widget {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 350px;
+      max-height: 500px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      z-index: 40;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      transform: translateY(calc(100% - 60px));
+    }
+
+    .chat-widget.open {
+      transform: translateY(0);
+    }
+
+    .chat-header {
+      cursor: pointer;
+      padding: 15px;
+      background: linear-gradient(45deg, var(--primary), var(--tertiary));
+      color: white;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .chat-messages {
+      height: 300px;
+      overflow-y: auto;
+      padding: 15px;
+      background: white;
+    }
+
+    .chat-input {
+      padding: 15px;
+      background: #f8f9fa;
+      border-top: 1px solid #e9ecef;
+    }
+
+    .nav-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      z-index: 30;
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 25%;
+      width: 50%;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .meal-card, .activity-card {
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .meal-card:hover, .activity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .progress-bar {
+      height: 20px;
+      border-radius: 10px;
+      background: #e9ecef;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(45deg, var(--primary), var(--tertiary));
+      transition: width 1s ease-in-out;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 10px;
+      background: linear-gradient(45deg, var(--primary), var(--tertiary));
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .badge:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .badge.locked {
+      background: #e9ecef;
+      color: #adb5bd;
+      opacity: 0.7;
+    }
+
+    .badge i {
+      font-size: 2rem;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transform: scale(0.9);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .character {
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    #spinner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(0, 0, 0, 0.1);
+      border-radius: 50%;
+      border-left-color: var(--primary);
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Avatar Character -->
+    <div class="avatar-container">
+      <img src="https://cdn.pixabay.com/photo/2016/08/31/11/54/icon-1633249_960_720.png" alt="Coach Nutri" class="avatar character" id="avatarCharacter">
+    </div>
+
+    <!-- Onboarding Modal -->
+    <div class="modal-overlay active" id="onboardingModal">
+      <div class="modal-content bg-white p-6 rounded-2xl">
+        <div class="text-center mb-6">
+          <img src="https://cdn.pixabay.com/photo/2016/08/31/11/54/icon-1633249_960_720.png" alt="NutriFit Pals" class="w-24 h-24 mx-auto mb-4">
+          <h2 class="text-3xl font-bold text-teal-500 mb-2">¡Bienvenido a NutriFit Pals!</h2>
+          <p class="text-gray-600">¡Vamos a crear tu plan personalizado de nutrición y actividad física!</p>
+        </div>
+        
+        <form id="onboardingForm" class="space-y-6">
+          <div class="space-y-2">
+            <label class="block text-lg font-bold text-gray-700">¿Qué edad tienes?</label>
+            <div class="grid grid-cols-3 gap-4">
+              <button type="button" class="btn-age py-3 px-4 bg-teal-100 hover:bg-teal-200 text-teal-700 rounded-xl font-bold" data-value="child">
+                <i class="fas fa-child text-xl mb-1"></i>
+                <div>Niño</div>
+                <div class="text-xs">(5-9 años)</div>
+              </button>
+              <button type="button" class="btn-age py-3 px-4 bg-teal-100 hover:bg-teal-200 text-teal-700 rounded-xl font-bold" data-value="preteen">
+                <i class="fas fa-running text-xl mb-1"></i>
+                <div>Pre-adolescente</div>
+                <div class="text-xs">(10-12 años)</div>
+              </button>
+              <button type="button" class="btn-age py-3 px-4 bg-teal-100 hover:bg-teal-200 text-teal-700 rounded-xl font-bold" data-value="teen">
+                <i class="fas fa-user-graduate text-xl mb-1"></i>
+                <div>Adolescente</div>
+                <div class="text-xs">(13-17 años)</div>
+              </button>
+            </div>
+          </div>
+          
+          <div class="space-y-2">
+            <label class="block text-lg font-bold text-gray-700">¿Qué comidas quieres planificar?</label>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="flex items-center space-x-2">
+                <input type="checkbox" id="breakfast" name="meals" value="breakfast" class="h-5 w-5 text-teal-500 rounded">
+                <label for="breakfast" class="text-lg text-gray-700">Desayuno <span class="text-yellow-500">🍳</span></label>
+              </div>
+              <div class="flex items-center space-x-2">
+                <input type="checkbox" id="lunch" name="meals" value="lunch" class="h-5 w-5 text-teal-500 rounded">
+                <label for="lunch" class="text-lg text-gray-700">Almuerzo <span class="text-green-500">🥗</span></label>
+              </div>
+              <div class="flex items-center space-x-2">
+                <input type="checkbox" id="dinner" name="meals" value="dinner" class="h-5 w-5 text-teal-500 rounded">
+                <label for="dinner" class="text-lg text-gray-700">Cena <span class="text-blue-500">🍽️</span></label>
+              </div>
+              <div class="flex items-center space-x-2">
+                <input type="checkbox" id="snacks" name="meals" value="snacks" class="h-5 w-5 text-teal-500 rounded">
+                <label for="snacks" class="text-lg text-gray-700">Snacks <span class="text-purple-500">🍇</span></label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex justify-between pt-4">
+            <button type="button" id="skipOnboarding" class="px-4 py-2 text-gray-600 font-semibold">
+              Omitir
+            </button>
+            <button type="submit" class="btn-primary px-6 py-3 bg-teal-500 text-white font-bold rounded-xl">
+              ¡Empezar! <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Recipe/Tutorial Modal -->
+    <div class="modal-overlay" id="contentModal">
+      <div class="modal-content">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-xl font-bold" id="modalTitle">Contenido</h3>
+          <button class="text-gray-500 hover:text-gray-700" id="closeContentModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div id="modalContent" class="space-y-4">
+          <!-- Content will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="spinner" class="fixed inset-0 bg-white bg-opacity-75 z-50 flex">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="container mx-auto px-4 py-6 pb-24 hidden">
+      <!-- Dashboard View -->
+      <div id="dashboardView" class="view">
+        <div class="mb-8 text-center">
+          <h1 class="text-3xl font-extrabold text-teal-600 mb-2">NutriFit Pals</h1>
+          <p class="text-gray-600">¡Tu plan personalizado de nutrición y actividad física!</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Meal Plan Section -->
+          <div class="space-y-4">
+            <h2 class="text-2xl font-bold text-teal-600 mb-4 flex items-center">
+              <i class="fas fa-utensils mr-2"></i> Tu Plan de Comidas
+            </h2>
+            <div class="space-y-4" id="mealPlanContainer">
+              <!-- Meal cards will be loaded here -->
+              <div class="card meal-card bg-white p-4 flex items-center">
+                <div class="text-3xl mr-4">🍳</div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-bold">Desayuno</h3>
+                  <p class="text-gray-600">Cargando tu plan personalizado...</p>
+                </div>
+                <button class="btn-primary text-white px-4 py-2 rounded-lg view-recipe" data-meal="breakfast">
+                  Ver Receta
+                </button>
+              </div>
+              
+              <div class="card meal-card bg-white p-4 flex items-center">
+                <div class="text-3xl mr-4">🥗</div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-bold">Almuerzo</h3>
+                  <p class="text-gray-600">Cargando tu plan personalizado...</p>
+                </div>
+                <button class="btn-primary text-white px-4 py-2 rounded-lg view-recipe" data-meal="lunch">
+                  Ver Receta
+                </button>
+              </div>
+              
+              <div class="card meal-card bg-white p-4 flex items-center">
+                <div class="text-3xl mr-4">🍽️</div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-bold">Cena</h3>
+                  <p class="text-gray-600">Cargando tu plan personalizado...</p>
+                </div>
+                <button class="btn-primary text-white px-4 py-2 rounded-lg view-recipe" data-meal="dinner">
+                  Ver Receta
+                </button>
+              </div>
+              
+              <div class="card meal-card bg-white p-4 flex items-center">
+                <div class="text-3xl mr-4">🍇</div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-bold">Snacks</h3>
+                  <p class="text-gray-600">Cargando tu plan personalizado...</p>
+                </div>
+                <button class="btn-primary text-white px-4 py-2 rounded-lg view-recipe" data-meal="snacks">
+                  Ver Receta
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Activities Section -->
+          <div class="space-y-4">
+            <h2 class="text-2xl font-bold text-orange-500 mb-4 flex items-center">
+              <i class="fas fa-running mr-2"></i> Actividades de Hoy
+            </h2>
+            <div class="space-y-4" id="activitiesContainer">
+              <!-- Activity cards will be loaded here -->
+              <div class="card activity-card bg-white p-4">
+                <h3 class="text-lg font-bold">Baile Divertido</h3>
+                <div class="flex items-center text-gray-600 my-2">
+                  <i class="far fa-clock mr-2"></i> 15 minutos
+                </div>
+                <p class="text-gray-600 mb-4">Cargando actividades divertidas...</p>
+                <button class="btn-secondary text-white px-4 py-2 rounded-lg watch-tutorial" data-activity="dance">
+                  <i class="fas fa-play mr-2"></i> Ver Tutorial
+                </button>
+              </div>
+              
+              <div class="card activity-card bg-white p-4">
+                <h3 class="text-lg font-bold">Mini Circuito</h3>
+                <div class="flex items-center text-gray-600 my-2">
+                  <i class="far fa-clock mr-2"></i> 20 minutos
+                </div>
+                <p class="text-gray-600 mb-4">Cargando actividades divertidas...</p>
+                <button class="btn-secondary text-white px-4 py-2 rounded-lg watch-tutorial" data-activity="circuit">
+                  <i class="fas fa-play mr-2"></i> Ver Tutorial
+                </button>
+              </div>
+              
+              <div class="card activity-card bg-white p-4">
+                <h3 class="text-lg font-bold">Juego de Equilibrio</h3>
+                <div class="flex items-center text-gray-600 my-2">
+                  <i class="far fa-clock mr-2"></i> 10 minutos
+                </div>
+                <p class="text-gray-600 mb-4">Cargando actividades divertidas...</p>
+                <button class="btn-secondary text-white px-4 py-2 rounded-lg watch-tutorial" data-activity="balance">
+                  <i class="fas fa-play mr-2"></i> Ver Tutorial
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Progress View -->
+      <div id="progressView" class="view hidden">
+        <div class="mb-8 text-center">
+          <h1 class="text-3xl font-extrabold text-purple-600 mb-2">Tu Progreso</h1>
+          <p class="text-gray-600">¡Sigue así y gana insignias!</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+          <div class="card bg-white p-6">
+            <h2 class="text-xl font-bold text-teal-600 mb-4">Plan de Comidas</h2>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between">
+                  <span class="font-semibold">Desayunos</span>
+                  <span id="breakfastProgress">0/7</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="breakfastProgressBar" style="width: 0%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between">
+                  <span class="font-semibold">Almuerzos</span>
+                  <span id="lunchProgress">0/7</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="lunchProgressBar" style="width: 0%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between">
+                  <span class="font-semibold">Cenas</span>
+                  <span id="dinnerProgress">0/7</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="dinnerProgressBar" style="width: 0%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between">
+                  <span class="font-semibold">Snacks</span>
+                  <span id="snacksProgress">0/7</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="snacksProgressBar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card bg-white p-6">
+            <h2 class="text-xl font-bold text-orange-500 mb-4">Actividades Físicas</h2>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between">
+                  <span class="font-semibold">Baile</span>
+                  <span id="danceProgress">0/5</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="danceProgressBar" style="width: 0%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between">
+                  <span class="font-semibold">Circuito</span>
+                  <span id="circuitProgress">0/5</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="circuitProgressBar" style="width: 0%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between">
+                  <span class="font-semibold">Equilibrio</span>
+                  <span id="balanceProgress">0/5</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="balanceProgressBar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card bg-white p-6 mb-8">
+          <h2 class="text-xl font-bold text-purple-600 mb-4">Tus Insignias</h2>
+          <div class="flex flex-wrap justify-center">
+            <div class="badge" id="mealBadge">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <div class="badge locked" id="weekBadge">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="badge locked" id="activityBadge">
+              <i class="fas fa-running"></i>
+            </div>
+            <div class="badge locked" id="superBadge">
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center">
+          <button id="startOverBtn" class="btn-primary px-6 py-3 bg-teal-500 text-white font-bold rounded-xl">
+            <i class="fas fa-redo-alt mr-2"></i> Comenzar de Nuevo
+          </button>
+        </div>
+      </div>
+      
+      <!-- Settings View -->
+      <div id="settingsView" class="view hidden">
+        <div class="mb-8 text-center">
+          <h1 class="text-3xl font-extrabold text-gray-700 mb-2">Configuración</h1>
+          <p class="text-gray-600">Personaliza tu experiencia</p>
+        </div>
+        
+        <div class="card bg-white p-6 mb-6">
+          <h2 class="text-xl font-bold text-gray-700 mb-4">Perfil</h2>
+          <form id="profileForm" class="space-y-4">
+            <div>
+              <label class="block text-gray-700 font-semibold mb-1">Tu nombre</label>
+              <input type="text" id="userName" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="¿Cómo te llamas?">
+            </div>
+            
+            <div>
+              <label class="block text-gray-700 font-semibold mb-1">Grupo de edad</label>
+              <select id="ageGroup" class="w-full p-3 border border-gray-300 rounded-lg">
+                <option value="child">Niño (5-9 años)</option>
+                <option value="preteen">Pre-adolescente (10-12 años)</option>
+                <option value="teen">Adolescente (13-17 años)</option>
+              </select>
+            </div>
+            
+            <button type="submit" class="btn-primary px-6 py-3 bg-teal-500 text-white font-bold rounded-xl">
+              Guardar Cambios
+            </button>
+          </form>
+        </div>
+        
+        <div class="card bg-white p-6 mb-6">
+          <h2 class="text-xl font-bold text-gray-700 mb-4">Preferencias</h2>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-700">Notificaciones</span>
+              <label class="switch">
+                <input type="checkbox" id="notificationToggle">
+                <span class="slider round"></span>
+              </label>
+            </div>
+            
+            <div class="flex items-center justify-between">
+              <span class="text-gray-700">Sonidos</span>
+              <label class="switch">
+                <input type="checkbox" id="soundToggle" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card bg-white p-6">
+          <h2 class="text-xl font-bold text-gray-700 mb-4">Sobre NutriFit Pals</h2>
+          <p class="text-gray-600 mb-4">NutriFit Pals es una aplicación diseñada para ayudar a niños y adolescentes a aprender sobre nutrición y mantenerse activos con actividades divertidas.</p>
+          <p class="text-gray-600">Versión 1.0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+      <div class="chat-header flex items-center justify-between" id="chatHeader">
+        <div class="flex items-center">
+          <img src="https://cdn.pixabay.com/photo/2016/08/31/11/54/icon-1633249_960_720.png" class="w-8 h-8 mr-2" alt="Coach">
+          <span>Chat con Coach Nutri</span>
+        </div>
+        <i class="fas fa-chevron-up" id="chatIcon"></i>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="flex mb-4">
+          <img src="https://cdn.pixabay.com/photo/2016/08/31/11/54/icon-1633249_960_720.png" class="w-8 h-8 rounded-full mr-2" alt="Coach">
+          <div class="bg-gray-100 p-3 rounded-lg">
+            <p>¡Hola! Soy Coach Nutri. Puedo responder tus preguntas sobre alimentación saludable y actividad física. ¿En qué puedo ayudarte hoy?</p>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input">
+        <div class="flex">
+          <input type="text" id="chatInput" class="flex-1 p-3 rounded-lg border border-gray-300" placeholder="Escribe tu pregunta...">
+          <button id="sendMessage" class="ml-2 bg-teal-500 text-white p-3 rounded-lg">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="nav-bottom">
+      <div class="flex">
+        <a href="javascript:void(0)" class="nav-item active" data-view="dashboardView">
+          <i class="fas fa-home text-xl"></i>
+          <div class="text-sm mt-1">Inicio</div>
+        </a>
+        <a href="javascript:void(0)" class="nav-item" data-view="progressView">
+          <i class="fas fa-chart-line text-xl"></i>
+          <div class="text-sm mt-1">Progreso</div>
+        </a>
+        <a href="javascript:void(0)" class="nav-item" data-view="settingsView">
+          <i class="fas fa-cog text-xl"></i>
+          <div class="text-sm mt-1">Ajustes</div>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script id="app-script">
+    document.addEventListener('DOMContentLoaded', function() {
+      // Show loading spinner
+      const spinner = document.getElementById('spinner');
+      const showSpinner = () => {
+        spinner.style.display = 'flex';
+      };
+      const hideSpinner = () => {
+        spinner.style.display = 'none';
+      };
+      
+      // App initialization
+      const app = {
+        init: function() {
+          this.userData = this.loadUserData() || {
+            ageGroup: null,
+            meals: [],
+            progress: {
+              breakfast: 0,
+              lunch: 0,
+              dinner: 0,
+              snacks: 0,
+              dance: 0,
+              circuit: 0,
+              balance: 0
+            },
+            badges: {
+              meal: false,
+              week: false,
+              activity: false,
+              super: false
+            }
+          };
+          
+          this.bindEvents();
+          this.setupOnboarding();
+          
+          // Update progress UI if user data exists
+          if (this.userData.ageGroup) {
+            this.updateProgressUI();
+          }
+        },
+        
+        bindEvents: function() {
+          // Onboarding
+          const onboardingForm = document.getElementById('onboardingForm');
+          const skipOnboarding = document.getElementById('skipOnboarding');
+          const ageButtons = document.querySelectorAll('.btn-age');
+          
+          ageButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+              ageButtons.forEach(b => b.classList.remove('bg-teal-300'));
+              this.classList.add('bg-teal-300');
+            });
+          });
+          
+          onboardingForm.addEventListener('submit', this.handleOnboardingSubmit.bind(this));
+          skipOnboarding.addEventListener('click', this.handleSkipOnboarding.bind(this));
+          
+          // Navigation
+          const navItems = document.querySelectorAll('.nav-item');
+          navItems.forEach(item => {
+            item.addEventListener('click', this.handleNavigation.bind(this));
+          });
+          
+          // Recipe/Activity buttons
+          const recipeButtons = document.querySelectorAll('.view-recipe');
+          const tutorialButtons = document.querySelectorAll('.watch-tutorial');
+          const closeContentModal = document.getElementById('closeContentModal');
+          
+          recipeButtons.forEach(btn => {
+            btn.addEventListener('click', this.handleRecipeView.bind(this));
+          });
+          
+          tutorialButtons.forEach(btn => {
+            btn.addEventListener('click', this.handleTutorialView.bind(this));
+          });
+          
+          closeContentModal.addEventListener('click', function() {
+            document.getElementById('contentModal').classList.remove('active');
+          });
+          
+          // Chat widget
+          const chatHeader = document.getElementById('chatHeader');
+          const chatInput = document.getElementById('chatInput');
+          const sendMessage = document.getElementById('sendMessage');
+          
+          chatHeader.addEventListener('click', this.toggleChat.bind(this));
+          sendMessage.addEventListener('click', this.handleSendMessage.bind(this));
+          chatInput.addEventListener('keypress', e => {
+            if (e.key === 'Enter') this.handleSendMessage();
+          });
+          
+          // Start Over button
+          document.getElementById('startOverBtn').addEventListener('click', this.handleStartOver.bind(this));
+          
+          // Profile form
+          document.getElementById('profileForm').addEventListener('submit', this.handleProfileSubmit.bind(this));
+          
+          // Avatar character
+          document.getElementById('avatarCharacter').addEventListener('click', this.toggleChat.bind(this));
+        },
+        
+        setupOnboarding: function() {
+          // If user already completed onboarding, skip to main content
+          if (this.userData.ageGroup) {
+            document.getElementById('onboardingModal').classList.remove('active');
+            document.getElementById('mainContent').classList.remove('hidden');
+            // Load meal and activity data
+            this.loadMealPlan();
+            this.loadActivities();
+            this.populateProfileForm();
+          }
+        },
+        
+        handleOnboardingSubmit: function(e) {
+          e.preventDefault();
+          showSpinner();
+          
+          // Get selected age group
+          let ageGroup = null;
+          document.querySelectorAll('.btn-age').forEach(btn => {
+            if (btn.classList.contains('bg-teal-300')) {
+              ageGroup = btn.dataset.value;
+            }
+          });
+          
+          // Get selected meals
+          const meals = [];
+          document.querySelectorAll('input[name="meals"]:checked').forEach(checkbox => {
+            meals.push(checkbox.value);
+          });
+          
+          // Save user data
+          this.userData.ageGroup = ageGroup || 'child';
+          this.userData.meals = meals.length > 0 ? meals : ['breakfast', 'lunch', 'dinner', 'snacks'];
+          this.saveUserData();
+          
+          // Simulate API call
+          setTimeout(() => {
+            hideSpinner();
+            document.getElementById('onboardingModal').classList.remove('active');
+            document.getElementById('mainContent').classList.remove('hidden');
+            this.loadMealPlan();
+            this.loadActivities();
+            this.populateProfileForm();
+          }, 1500);
+        },
+        
+        handleSkipOnboarding: function() {
+          showSpinner();
+          
+          // Set default values
+          this.userData.ageGroup = 'child';
+          this.userData.meals = ['breakfast', 'lunch', 'dinner', 'snacks'];
+          this.saveUserData();
+          
+          setTimeout(() => {
+            hideSpinner();
+            document.getElementById('onboardingModal').classList.remove('active');
+            document.getElementById('mainContent').classList.remove('hidden');
+            this.loadMealPlan();
+            this.loadActivities();
+            this.populateProfileForm();
+          }, 1000);
+        },
+        
+        handleNavigation: function(e) {
+          const viewId = e.currentTarget.dataset.view;
+          
+          // Update active nav
+          document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+          });
+          e.currentTarget.classList.add('active');
+          
+          // Switch view
+          document.querySelectorAll('.view').forEach(view => {
+            view.classList.add('hidden');
+          });
+          document.getElementById(viewId).classList.remove('hidden');
+          
+          // If switching to progress view, update progress bars
+          if (viewId === 'progressView') {
+            this.updateProgressUI();
+          }
+        },
+        
+        loadMealPlan: function() {
+          // Simulated meal plan data based on age group
+          const mealPlans = {
+            child: {
+              breakfast: { emoji: "🍳", title: "Desayuno Feliz", desc: "Hotcakes de plátano con frutas" },
+              lunch: { emoji: "🥗", title: "Almuerzo Divertido", desc: "Sandwich de pavo con vegetales coloridos" },
+              dinner: { emoji: "🍽️", title: "Cena Nutritiva", desc: "Pasta con albóndigas de pollo y verduras" },
+              snacks: { emoji: "🍇", title: "Snack Energético", desc: "Yogurt con frutas y granola" }
+            },
+            preteen: {
+              breakfast: { emoji: "🥞", title: "Desayuno Power", desc: "Tostada de aguacate con huevo y frutas" },
+              lunch: { emoji: "🥙", title: "Wrap Saludable", desc: "Wrap de pollo con vegetales y aguacate" },
+              dinner: { emoji: "🥘", title: "Cena Balanceada", desc: "Arroz integral con pescado y ensalada" },
+              snacks: { emoji: "🍌", title: "Snack Nutritivo", desc: "Batido de frutas con leche de almendras" }
+            },
+            teen: {
+              breakfast: { emoji: "🥪", title: "Desayuno Completo", desc: "Bowl de avena con frutas y frutos secos" },
+              lunch: { emoji: "🥑", title: "Ensalada Proteica", desc: "Ensalada con pollo, quinoa y aguacate" },
+              dinner: { emoji: "🍛", title: "Cena Equilibrada", desc: "Pollo al horno con puré de camote y vegetales" },
+              snacks: { emoji: "🥜", title: "Snack Proteico", desc: "Hummus con palitos de vegetales" }
+            }
+          };
+          
+          const mealContainer = document.getElementById('mealPlanContainer');
+          const ageGroup = this.userData.ageGroup || 'child';
+          const meals = mealPlans[ageGroup];
+          
+          // Clear existing content
+          mealContainer.innerHTML = '';
+          
+          // Add meal cards
+          Object.keys(meals).forEach(mealType => {
+            const meal = meals[mealType];
+            
+            const mealCard = document.createElement('div');
+            mealCard.className = 'card meal-card bg-white p-4 flex items-center';
+            mealCard.innerHTML = `
+              <div class="text-3xl mr-4">${meal.emoji}</div>
+              <div class="flex-1">
+                <h3 class="text-lg font-bold">${meal.title}</h3>
+                <p class="text-gray-600">${meal.desc}</p>
+              </div>
+              <button class="btn-primary text-white px-4 py-2 rounded-lg view-recipe" data-meal="${mealType}">
+                Ver Receta
+              </button>
+            `;
+            
+            mealContainer.appendChild(mealCard);
+          });
+          
+          // Re-bind recipe buttons
+          document.querySelectorAll('.view-recipe').forEach(btn => {
+            btn.addEventListener('click', this.handleRecipeView.bind(this));
+          });
+        },
+        
+        loadActivities: function() {
+          // Simulated activities data based on age group
+          const activities = {
+            child: [
+              { id: "dance", title: "Baile Animal", duration: "10 minutos", desc: "Imita los movimientos de diferentes animales al ritmo de la música" },
+              { id: "circuit", title: "Circuito Arcoíris", duration: "15 minutos", desc: "Completa cada estación de color con un ejercicio diferente" },
+              { id: "balance", title: "Equilibrio Mágico", duration: "8 minutos", desc: "Mantén el equilibrio mientras sigues las instrucciones del juego" }
+            ],
+            preteen: [
+              { id: "dance", title: "Baile Rítmico", duration: "15 minutos", desc: "Aprende una coreografía divertida con movimientos energéticos" },
+              { id: "circuit", title: "Mini Circuito", duration: "20 minutos", desc: "Completa ejercicios de fuerza, coordinación y resistencia" },
+              { id: "balance", title: "Reto de Equilibrio", duration: "12 minutos", desc: "Supera obstáculos mientras mantienes el equilibrio" }
+            ],
+            teen: [
+              { id: "dance", title: "Dance Workout", duration: "20 minutos", desc: "Combina pasos de baile con ejercicios de cardio" },
+              { id: "circuit", title: "Circuito Completo", duration: "25 minutos", desc: "Entrenamiento de cuerpo completo con ejercicios de fuerza y cardio" },
+              { id: "balance", title: "Equilibrio y Core", duration: "15 minutos", desc: "Fortalece tu core mientras mejoras el equilibrio" }
+            ]
+          };
+          
+          const activityContainer = document.getElementById('activitiesContainer');
+          const ageGroup = this.userData.ageGroup || 'child';
+          
+          // Clear existing content
+          activityContainer.innerHTML = '';
+          
+          // Add activity cards
+          activities[ageGroup].forEach(activity => {
+            const activityCard = document.createElement('div');
+            activityCard.className = 'card activity-card bg-white p-4';
+            activityCard.innerHTML = `
+              <h3 class="text-lg font-bold">${activity.title}</h3>
+              <div class="flex items-center text-gray-600 my-2">
+                <i class="far fa-clock mr-2"></i> ${activity.duration}
+              </div>
+              <p class="text-gray-600 mb-4">${activity.desc}</p>
+              <button class="btn-secondary text-white px-4 py-2 rounded-lg watch-tutorial" data-activity="${activity.id}">
+                <i class="fas fa-play mr-2"></i> Ver Tutorial
+              </button>
+            `;
+            
+            activityContainer.appendChild(activityCard);
+          });
+          
+          // Re-bind tutorial buttons
+          document.querySelectorAll('.watch-tutorial').forEach(btn => {
+            btn.addEventListener('click', this.handleTutorialView.bind(this));
+          });
+        },
+        
+        handleRecipeView: function(e) {
+          const mealType = e.currentTarget.dataset.meal;
+          const modal = document.getElementById('contentModal');
+          const modalTitle = document.getElementById('modalTitle');
+          const modalContent = document.getElementById('modalContent');
+          
+          showSpinner();
+          
+          // Simulate API call to get recipe details
+          setTimeout(() => {
+            hideSpinner();
+            
+            const recipes = {
+              breakfast: {
+                title: "Receta de Desayuno",
+                content: `
+                  <div class="mb-4">
+                    <img src="https://cdn.pixabay.com/photo/2016/11/06/23/31/breakfast-1804457_960_720.jpg" alt="Desayuno" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-bold mb-2">Ingredientes:</h4>
+                    <ul class="list-disc pl-5 mb-4">
+                      <li>2 plátanos maduros</li>
+                      <li>2 huevos</li>
+                      <li>1/2 taza de avena</li>
+                      <li>1 cucharadita de canela</li>
+                      <li>Frutas para decorar</li>
+                    </ul>
+                    <h4 class="text-xl font-bold mb-2">Preparación:</h4>
+                    <ol class="list-decimal pl-5">
+                      <li>Machaca los plátanos en un tazón</li>
+                      <li>Agrega los huevos y mezcla bien</li>
+                      <li>Incorpora la avena y la canela</li>
+                      <li>Cocina pequeñas porciones en un sartén</li>
+                      <li>Decora con frutas frescas</li>
+                    </ol>
+                  </div>
+                  <div class="bg-green-100 p-4 rounded-lg">
+                    <h4 class="text-lg font-bold text-green-800 mb-2">Beneficios Nutricionales:</h4>
+                    <p>Este desayuno proporciona energía, proteínas y fibra para empezar bien el día. El plátano aporta potasio y vitaminas del grupo B.</p>
+                  </div>
+                `
+              },
+              lunch: {
+                title: "Receta de Almuerzo",
+                content: `
+                  <div class="mb-4">
+                    <img src="https://cdn.pixabay.com/photo/2017/03/26/11/53/food-2175326_960_720.jpg" alt="Almuerzo" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-bold mb-2">Ingredientes:</h4>
+                    <ul class="list-disc pl-5 mb-4">
+                      <li>2 rebanadas de pan integral</li>
+                      <li>4 lonchas de pavo</li>
+                      <li>1 tomate</li>
+                      <li>Lechuga</li>
+                      <li>1/4 de aguacate</li>
+                      <li>1 cucharada de mayonesa light</li>
+                    </ul>
+                    <h4 class="text-xl font-bold mb-2">Preparación:</h4>
+                    <ol class="list-decimal pl-5">
+                      <li>Unta una ligera capa de mayonesa en el pan</li>
+                      <li>Coloca las lonchas de pavo</li>
+                      <li>Añade las rodajas de tomate</li>
+                      <li>Agrega la lechuga y el aguacate</li>
+                      <li>Tapa con la otra rebanada de pan</li>
+                    </ol>
+                  </div>
+                  <div class="bg-green-100 p-4 rounded-lg">
+                    <h4 class="text-lg font-bold text-green-800 mb-2">Beneficios Nutricionales:</h4>
+                    <p>Este almuerzo aporta proteínas magras, fibra y grasas saludables. Es una opción equilibrada que proporciona energía sostenida.</p>
+                  </div>
+                `
+              },
+              dinner: {
+                title: "Receta de Cena",
+                content: `
+                  <div class="mb-4">
+                    <img src="https://cdn.pixabay.com/photo/2015/04/08/13/13/pasta-712664_960_720.jpg" alt="Cena" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-bold mb-2">Ingredientes:</h4>
+                    <ul class="list-disc pl-5 mb-4">
+                      <li>1 taza de pasta integral</li>
+                      <li>200g de pechuga de pollo</li>
+                      <li>1 zanahoria</li>
+                      <li>1 calabacín</li>
+                      <li>1 tomate</li>
+                      <li>2 cucharadas de aceite de oliva</li>
+                      <li>Especias al gusto</li>
+                    </ul>
+                    <h4 class="text-xl font-bold mb-2">Preparación:</h4>
+                    <ol class="list-decimal pl-5">
+                      <li>Cocina la pasta según las instrucciones</li>
+                      <li>Corta el pollo en trozos pequeños y cocínalo</li>
+                      <li>Corta las verduras en dados pequeños</li>
+                      <li>Saltea las verduras con un poco de aceite</li>
+                      <li>Mezcla todo y sirve caliente</li>
+                    </ol>
+                  </div>
+                  <div class="bg-green-100 p-4 rounded-lg">
+                    <h4 class="text-lg font-bold text-green-800 mb-2">Beneficios Nutricionales:</h4>
+                    <p>Esta cena equilibrada aporta carbohidratos complejos, proteínas y vitaminas. Es una opción completa para terminar el día con energía.</p>
+                  </div>
+                `
+              },
+              snacks: {
+                title: "Receta de Snack",
+                content: `
+                  <div class="mb-4">
+                    <img src="https://cdn.pixabay.com/photo/2016/03/05/22/31/food-1239307_960_720.jpg" alt="Snack" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-bold mb-2">Ingredientes:</h4>
+                    <ul class="list-disc pl-5 mb-4">
+                      <li>1 taza de yogurt natural</li>
+                      <li>1/2 taza de frutas variadas</li>
+                      <li>2 cucharadas de granola</li>
+                      <li>1 cucharadita de miel</li>
+                      <li>Canela al gusto</li>
+                    </ul>
+                    <h4 class="text-xl font-bold mb-2">Preparación:</h4>
+                    <ol class="list-decimal pl-5">
+                      <li>Coloca el yogurt en un tazón</li>
+                      <li>Añade las frutas cortadas en trozos</li>
+                      <li>Espolvorea la granola</li>
+                      <li>Agrega un poco de miel</li>
+                      <li>Espolvorea canela al gusto</li>
+                    </ol>
+                  </div>
+                  <div class="bg-green-100 p-4 rounded-lg">
+                    <h4 class="text-lg font-bold text-green-800 mb-2">Beneficios Nutricionales:</h4>
+                    <p>Este snack aporta calcio, proteínas, fibra y antioxidantes. Es una opción perfecta entre comidas para mantener la energía.</p>
+                  </div>
+                `
+              }
+            };
+            
+            const recipe = recipes[mealType];
+            
+            modalTitle.textContent = recipe.title;
+            modalContent.innerHTML = recipe.content;
+            modal.classList.add('active');
+            
+            // Update progress if needed
+            this.incrementProgress(mealType);
+          }, 1000);
+        },
+        
+        handleTutorialView: function(e) {
+          const activityType = e.currentTarget.dataset.activity;
+          const modal = document.getElementById('contentModal');
+          const modalTitle = document.getElementById('modalTitle');
+          const modalContent = document.getElementById('modalContent');
+          
+          showSpinner();
+          
+          // Simulate API call to get tutorial details
+          setTimeout(() => {
+            hideSpinner();
+            
+            const tutorials = {
+              dance: {
+                title: "Tutorial de Baile",
+                content: `
+                  <div class="mb-4 text-center">
+                    <div class="bg-gray-200 rounded-lg p-10 mb-4 flex items-center justify-center">
+                      <i class="fas fa-play-circle text-6xl text-gray-500"></i>
+                    </div>
+                    <p class="text-gray-500 italic">Vista previa del video tutorial</p>
+                  </div>
+                  <div class="mb-4">
+                    <h4 class="text-xl font-bold mb-2">Instrucciones:</h4>
+                    <ol class="list-decimal pl-5 mb-4">
+                      <li>Ponte de pie con espacio a tu alrededor</li>
+                      <li>Sigue el ritmo de la música</li>
+                      <li>Imita los movimientos del instructor</li>
+                      <li>Recuerda mantener buena postura</li>
+                      <li>¡Diviértete mientras bailas!</li>
+                    </ol>
+                  </div>
+                  <div class="bg-blue-100 p-4 rounded-lg">
+                    <h4 class="text-lg font-bold text-blue-800 mb-2">Beneficios:</h4>
+                    <p>Bailar mejora la coordinación, aumenta la resistencia cardiovascular y libera endorfinas. ¡Es una forma divertida de hacer ejercicio!</p>
+                  </div>
+                `
+              },
+              circuit: {
+                title: "Tutorial de Circuito",
+                content: `
+                  <div class="mb-4 text-center">
+                    <div class="bg-gray-200 rounded-lg p-10 mb-4 flex items-center justify-center">
+                      <i class="fas fa-play-circle text-6xl text-gray-500"></i>
+                    </div>
+                    <p class="text-gray-500 italic">Vista previa del video tutorial</p>
+                  </div>
+                  <div class="mb-4">
+                    <h4 class="text-xl font-bold mb-2">Instrucciones:</h4>
+                    <ol class="list-decimal pl-5 mb-4">
+                      <li>Prepara las 5 estaciones del circuito</li>
+                      <li>Haz cada ejercicio durante 30 segundos</li>
+                      <li>Descansa 15 segundos entre estaciones</li>
+                      <li>Completa el circuito 2-3 veces</li>
+                      <li>¡Recuerda tomar agua!</li>
+                    </ol>
+                  </div>
+                  <div class="bg-blue-100 p-4 rounded-lg">
+                    <h4 class="text-lg font-bold text-blue-800 mb-2">Beneficios:</h4>
+                    <p>El entrenamiento en circuito mejora la fuerza muscular, la resistencia y quema calorías de forma eficiente. Es ideal para desarrollar múltiples habilidades físicas.</p>
+                  </div>
+                `
+              },
+              balance: {
+                title: "Tutorial de Equilibrio",
+                content: `
+                  <div class="mb-4 text-center">
+                    <div class="bg-gray-200 rounded-lg p-10 mb-4 flex items-center justify-center">
+                      <i class="fas fa-play-circle text-6xl text-gray-500"></i>
+                    </div>
+                    <p class="text-gray-500 italic">Vista previa del video tutorial</p>
+                  </div>
+                  <div class="mb-4">
+                    <h4 class="text-xl font-bold mb-2">Instrucciones:</h4>
+                    <ol class="list-decimal pl-5 mb-4">
+                      <li>Comienza en un espacio despejado</li>
+                      <li>Sigue las posturas mostradas en el video</li>
+                      <li>Mantén cada posición durante 15-30 segundos</li>
+                      <li>Respira profundamente mientras mantienes el equilibrio</li>
+                      <li>Avanza a las posturas más difíciles cuando te sientas preparado</li>
+                    </ol>
+                  </div>
+                  <div class="bg-blue-100 p-4 rounded-lg">
+                    <h4 class="text-lg font-bold text-blue-800 mb-2">Beneficios:</h4>
+                    <p>Los ejercicios de equilibrio mejoran la estabilidad, fortalecen los músculos del core y aumentan la conciencia corporal. También ayudan a prevenir lesiones.</p>
+                  </div>
+                `
+              }
+            };
+            
+            const tutorial = tutorials[activityType];
+            
+            modalTitle.textContent = tutorial.title;
+            modalContent.innerHTML = tutorial.content;
+            modal.classList.add('active');
+            
+            // Update progress if needed
+            this.incrementProgress(activityType);
+          }, 1000);
+        },
+        
+        toggleChat: function() {
+          const chatWidget = document.getElementById('chatWidget');
+          const chatIcon = document.getElementById('chatIcon');
+          
+          chatWidget.classList.toggle('open');
+          
+          if (chatWidget.classList.contains('open')) {
+            chatIcon.classList.remove('fa-chevron-up');
+            chatIcon.classList.add('fa-chevron-down');
+          } else {
+            chatIcon.classList.remove('fa-chevron-down');
+            chatIcon.classList.add('fa-chevron-up');
+          }
+        },
+        
+        handleSendMessage: function() {
+          const chatInput = document.getElementById('chatInput');
+          const chatMessages = document.getElementById('chatMessages');
+          const message = chatInput.value.trim();
+          
+          if (!message) return;
+          
+          // Add user message
+          chatMessages.innerHTML += `
+            <div class="flex justify-end mb-4">
+              <div class="bg-teal-500 text-white p-3 rounded-lg max-w-xs">
+                <p>${message}</p>
+              </div>
+            </div>
+          `;
+          
+          // Clear input
+          chatInput.value = '';
+          
+          // Scroll to bottom
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          
+          // Simulate AI response
+          setTimeout(() => {
+            chatMessages.innerHTML += `
+              <div class="flex mb-4">
+                <img src="https://cdn.pixabay.com/photo/2016/08/31/11/54/icon-1633249_960_720.png" class="w-8 h-8 rounded-full mr-2" alt="Coach">
+                <div class="bg-gray-100 p-3 rounded-lg">
+                  <p>¡Gracias por tu pregunta! Este es un prototipo. En la versión completa, responderé a todas tus preguntas sobre nutrición y actividad física.</p>
+                </div>
+              </div>
+            `;
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+          }, 1000);
+        },
+        
+        incrementProgress: function(category) {
+          // Increment the progress count for the given category
+          if (this.userData.progress.hasOwnProperty(category)) {
+            // Limit progress to max values
+            const maxValues = {
+              breakfast: 7,
+              lunch: 7,
+              dinner: 7,
+              snacks: 7,
+              dance: 5,
+              circuit: 5,
+              balance: 5
+            };
+            
+            if (this.userData.progress[category] < maxValues[category]) {
+              this.userData.progress[category]++;
+              this.saveUserData();
+              this.updateProgressUI();
+              this.checkBadges();
+            }
+          }
+        },
+        
+        updateProgressUI: function() {
+          // Update progress bars and text
+          const progressTypes = ['breakfast', 'lunch', 'dinner', 'snacks', 'dance', 'circuit', 'balance'];
+          const maxValues = {
+            breakfast: 7,
+            lunch: 7,
+            dinner: 7,
+            snacks: 7,
+            dance: 5,
+            circuit: 5,
+            balance: 5
+          };
+          
+          progressTypes.forEach(type => {
+            const value = this.userData.progress[type];
+            const max = maxValues[type];
+            const percent = (value / max) * 100;
+            
+            const progressText = document.getElementById(`${type}Progress`);
+            const progressBar = document.getElementById(`${type}ProgressBar`);
+            
+            if (progressText && progressBar) {
+              progressText.textContent = `${value}/${max}`;
+              progressBar.style.width = `${percent}%`;
+            }
+          });
+        },
+        
+        checkBadges: function() {
+          // Check and update badge status based on progress
+          const progress = this.userData.progress;
+          const badges = this.userData.badges;
+          
+          // Meal Badge: Complete at least 5 of any meal type
+          if (!badges.meal && (progress.breakfast >= 5 || progress.lunch >= 5 || progress.dinner >= 5 || progress.snacks >= 5)) {
+            badges.meal = true;
+            document.getElementById('mealBadge').classList.remove('locked');
+          }
+          
+          // Activity Badge: Complete at least 3 of any activity type
+          if (!badges.activity && (progress.dance >= 3 || progress.circuit >= 3 || progress.balance >= 3)) {
+            badges.activity = true;
+            document.getElementById('activityBadge').classList.remove('locked');
+          }
+          
+          // Week Badge: Complete at least 7 meals in total
+          const totalMeals = progress.breakfast + progress.lunch + progress.dinner + progress.snacks;
+          if (!badges.week && totalMeals >= 7) {
+            badges.week = true;
+            document.getElementById('weekBadge').classList.remove('locked');
+          }
+          
+          // Super Badge: Have all other badges
+          if (!badges.super && badges.meal && badges.activity && badges.week) {
+            badges.super = true;
+            document.getElementById('superBadge').classList.remove('locked');
+          }
+          
+          this.saveUserData();
+        },
+        
+        handleStartOver: function() {
+          if (confirm('¿Estás seguro que quieres reiniciar tu progreso? Perderás todos tus datos guardados.')) {
+            showSpinner();
+            
+            // Reset user data
+            this.userData = {
+              ageGroup: null,
+              meals: [],
+              progress: {
+                breakfast: 0,
+                lunch: 0,
+                dinner: 0,
+                snacks: 0,
+                dance: 0,
+                circuit: 0,
+                balance: 0
+              },
+              badges: {
+                meal: false,
+                week: false,
+                activity: false,
+                super: false
+              }
+            };
+            
+            this.saveUserData();
+            
+            setTimeout(() => {
+              hideSpinner();
+              document.getElementById('mainContent').classList.add('hidden');
+              document.getElementById('onboardingModal').classList.add('active');
+              
+              // Reset form selections
+              document.querySelectorAll('.btn-age').forEach(btn => {
+                btn.classList.remove('bg-teal-300');
+              });
+              
+              document.querySelectorAll('input[name="meals"]').forEach(checkbox => {
+                checkbox.checked = false;
+              });
+              
+              // Reset navigation
+              document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.view === 'dashboardView') {
+                  item.classList.add('active');
+                }
+              });
+              
+              document.querySelectorAll('.view').forEach(view => {
+                view.classList.add('hidden');
+                if (view.id === 'dashboardView') {
+                  view.classList.remove('hidden');
+                }
+              });
+            }, 1000);
+          }
+        },
+        
+        populateProfileForm: function() {
+          // Fill profile form with existing user data
+          document.getElementById('ageGroup').value = this.userData.ageGroup || 'child';
+          document.getElementById('userName').value = this.userData.name || '';
+          document.getElementById('notificationToggle').checked = this.userData.notifications || false;
+          document.getElementById('soundToggle').checked = this.userData.sounds !== false;
+        },
+        
+        handleProfileSubmit: function(e) {
+          e.preventDefault();
+          showSpinner();
+          
+          // Get form values
+          this.userData.name = document.getElementById('userName').value;
+          this.userData.ageGroup = document.getElementById('ageGroup').value;
+          this.userData.notifications = document.getElementById('notificationToggle').checked;
+          this.userData.sounds = document.getElementById('soundToggle').checked;
+          
+          this.saveUserData();
+          
+          // Simulate API call and update content
+          setTimeout(() => {
+            hideSpinner();
+            this.loadMealPlan();
+            this.loadActivities();
+            
+            // Show success message
+            alert('¡Configuración guardada correctamente!');
+          }, 1000);
+        },
+        
+        saveUserData: function() {
+          localStorage.setItem('nutriFitPalsUserData', JSON.stringify(this.userData));
+        },
+        
+        loadUserData: function() {
+          const data = localStorage.getItem('nutriFitPalsUserData');
+          return data ? JSON.parse(data) : null;
+        }
+      };
+      
+      app.init();
+    });
+  </script>
+</body>
+</html>
